@@ -47,44 +47,60 @@ const timeline: ExperienceItem[] = [
     location: "Hanoi, Vietnam",
     workType: "Onsite",
     employmentType: "Full-time",
-    summary: "Focused on AI-driven solutions and robust backend architectures for high-scale platforms.",
+    summary: "",
     projects: [
       {
         name: "Agentic AI Chatbot Platform",
-        description: "High-scale multi-tenant AI platform featuring voice-to-voice interaction, agentic RAG workflows, and high-precision hybrid search architectures.",
+        description: "",
         tech: ["Python", "FastAPI", "LangGraph", "LangChain", "OpenAI Whisper", "Streaming TTS", "Qdrant (Hybrid)", "BM25", "RRF Fusion", "LLMListwiseRerank", "LangSmith", "MongoDB", "WebSocket", "Asyncio, Docker"],
         href: "https://chatboz.com",
-        responsibilities: [
-          "Orchestrated advanced agentic RAG workflows using LangGraph to implement state-machine logic for rewriting, retrieving, and evidence-based generation",
-          "Implemented a rigorous retrieval quality gate using Pydantic structured output and citation thresholds to prevent hallucinations and enforce information integrity",
-          "Built a sophisticated hybrid search engine in Qdrant combining Dense and BM25 sparse embeddings with RRF fusion, contextual compression, and listwise reranking",
-          "Developed a low-latency intent routing system using cosine similarity and MongoDB embedding caches, bypassing LLM calls for routing to maximize speed and cost-efficiency",
-          "Enhanced system reliability with stage-level timeouts, circuit breakers, and comprehensive observability through LangSmith tracing and shadow traffic analysis"
-        ]
       },
       {
         name: "Mosyne AI",
-        description: "Diffusion-based assistant for creative teams involving text-to-image generation (including Flux), mask-driven inpainting, background removal/replacement, and upscaling with blend compositing.",
+        description: "",
         tech: ["Python", "Stable Diffusion", "FLUX.1 dev", "Runpod", "ComfyUI", "FastAPI", "OpenCV", "Pillow", "NumPy", "aiohttp", "AWS S3", "MongoDB", "LangChain, Docker"],
         href: "https://mosyne.ai/",
-        responsibilities: [
-          "Developed end-to-end image generation and editing features: text-to-image, background removal/replacement, and mask-driven remove/fill inpainting workflows",
-          "Optimized diffusion execution by orchestrating serverless Runpod jobs (ComfyUI workflow payloads) and implementing unified async status polling",
-          "Built reliable image preprocessing and editing data flow: EXIF transpose, resize/letterbox + zoom-crop framing, polygon/base64 masks, and compositing/blending",
-          "Implemented prompt enhancement and templating using LangChain and OpenAI to improve generation quality and batch consistency across pipelines"
-        ]
       },
       {
         name: "Eduprompt",
-        description: "AI learning platform helping students master prompt engineering for image generation through quantitative feedback, embedding similarity scoring, and LLM-guided pedagogical suggestions.",
+        description: "",
         tech: ["Python", "FastAPI", "LangChain", "OpenAI", "RunPod", "Pydantic v2", "PIL", "NumPy", "MongoDB", "JWT", "AWS S3", "Docker"],
-        responsibilities: [
-          "Designed and implemented the primary grading engine using embedding similarity between student generations and teacher reference models",
-          "Orchestrated complex inference pipelines involving image processing (PIL), base64 encoding, and vision-to-captioning via RunPod APIs",
-          "Integrated LLMs to generate pedagogical feedback, delivering specific, actionable suggestions for prompt improvement and technical growth",
-          "Designed structured API contracts with Pydantic and built secure JWT authentication layers with MongoDB token management",
-          "Developed standardized scoring algorithms using NumPy and implemented robust error-handling for large-scale inference failovers"
-        ]
+      }
+    ],
+  },
+  {
+    role: "AI Engineer",
+    company: "Hyperlogy",
+    period: "",
+    summary: "",
+    projects: [
+      {
+        name: "AI eKYC for Banking",
+        description: "",
+        tech: ["Python", "TensorFlow", "PyTorch", "OpenCV", "FastAPI", "Docker"],
+      },
+      {
+        name: "Facial Recognition Attendance System",
+        description: "",
+        tech: ["Python", "C++", "TensorFlow", "OpenCV", "ONNX", "Edge Computing"],
+      }
+    ],
+  },
+  {
+    role: "AI Engineer",
+    company: "AI Soft",
+    period: "",
+    summary: "",
+    projects: [
+      {
+        name: "AI KC IoT",
+        description: "",
+        tech: ["Python", "Scikit", "PyTorch", "FastAPI", "MongoDB", "Docker"],
+      },
+      {
+        name: "LLM Evaluation Framework",
+        description: "",
+        tech: ["Python", "LangChain", "OpenAI API", "Pandas", "Pytest", "FastAPI"],
       }
     ],
   },
@@ -95,28 +111,23 @@ const timeline: ExperienceItem[] = [
     location: "Remote",
     workType: "Remote",
     employmentType: "Freelance",
-    summary: "Developing custom AI agents, RAG pipelines, and fullstack web applications for diverse business use cases.",
+    summary: "",
     projects: [
       {
         name: "Discipline QR — Educational Conduct Management",
-        tech: ["Next.js", "QR Code Engine", "LangChain", "FastAPI", "PostgreSQL"],
-        description: "A specialized student discipline management system enabling instantaneous conduct evaluation via QR scanning, transparent audit logging, and an integrated AI assistant for real-time inquiries.",
+        tech: ["Next.js", "QR Code Engine", "LangChain", "FastAPI", "PostgreSQL", "Tailwind CSS"],
+        description: "",
         href: "https://disciplineqrhht.com/",
-        responsibilities: [
-          "Developed high-speed QR scanning module for rapid recording of student conduct infractions and point awards",
-          "Implemented a transparent audit logging system to ensure data integrity and traceability for school administrators and parents",
-          "Built an AI virtual assistant to handle policy inquiries and system troubleshooting, reducing organizational friction",
-          "Designed a mobile-optimized dashboard for on-the-go management by teachers and staff"
-        ]
       },
       {
         name: "Enterprise RAG Assistant",
         tech: ["LangChain", "FastAPI", "PostgreSQL", "Next.js"],
-        description: "Built a document-aware chatbot for internal knowledge management with sub-second latency.",
-        responsibilities: [
-          "Implemented vector search and semantic retrieval",
-          "Optimized prompt templates for accuracy"
-        ]
+        description: "",
+      },
+      {
+        name: "Chatbot Text2SQL — AI Data Analyst",
+        tech: ["Python", "FastAPI", "PostgreSQL", "LangChain", "LLM", "React", "Recharts"],
+        description: "",
       }
     ],
   },
@@ -294,7 +305,7 @@ function ProjectEntry({ project }: { project: ExperienceProject }) {
                     <BadgeCheck className="w-4 h-4 text-slate-900 dark:text-white/60" />
                     <span className="text-[10px] font-bold text-slate-900 dark:text-white/40 uppercase tracking-[0.2em]">{t("experience.keyRes")}</span>
                   </div>
-                  <ul className="grid md:grid-cols-2 gap-x-12 gap-y-3">
+                  <ul className="space-y-3">
                     {project.responsibilities.map((resp, i) => (
                       <li key={i} className="relative text-sm text-slate-500 dark:text-white/40 leading-relaxed pl-5 transition-colors hover:text-slate-900 dark:hover:text-white">
                         <span className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-emerald-500/30" />

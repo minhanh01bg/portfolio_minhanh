@@ -59,7 +59,7 @@ export const en = {
           },
           {
             name: "Eduprompt",
-            description: "AI learning platform helping students master prompt engineering for image generation through quantitative feedback, embedding similarity scoring, and LLM-guided pedagogical suggestions.",
+            description: "Eduprompt is an AI-powered prompt writing assistant and evaluation system. Teachers create assignments by writing prompts to generate reference images. Students then practice by writing prompts to generate images that best match the reference. To evaluate accuracy, both the reference image and the student's generated image are converted into embedding vectors using the CLIP model, and their similarity is calculated using cosine similarity.",
             responsibilities: [
               "Designed and implemented the primary grading engine using embedding similarity between student generations and teacher reference models",
               "Orchestrated complex inference pipelines involving image processing (PIL), base64 encoding, and vision-to-captioning via RunPod APIs",
@@ -138,10 +138,10 @@ export const en = {
             name: "Discipline QR — Educational Conduct Management",
             description: "A specialized student discipline management system enabling instantaneous conduct evaluation via QR scanning, transparent audit logging, and an integrated AI assistant for real-time inquiries.",
             responsibilities: [
-              "Developed high-speed QR scanning module for rapid recording of student conduct infractions and point awards",
-              "Implemented a transparent audit logging system to ensure data integrity and traceability for school administrators and parents",
-              "Built an AI virtual assistant to handle policy inquiries and system troubleshooting, reducing organizational friction",
-              "Designed a mobile-optimized dashboard for on-the-go management by teachers and staff"
+              "QR Code Integration: Utilized html5-qrcode to transform smartphones into student card scanners directly within the browser, significantly reducing attendance and violation tracking time.",
+              "AI Disciplinary Assistant: Integrated OpenAI API to build a Vietnamese chatbot capable of analyzing disciplinary data (lateness, uniform violations, etc.) and answering statistical queries instantly for teachers.",
+              "Security Management & Audit Logging: Implemented NextAuth for role-based access control and built a comprehensive database to log all point deductions and violations (Audit Log) ensuring complete transparency.",
+              "Automated Reporting & Mobile UI: Designed a fully responsive mobile interface using Tailwind CSS (enabling on-the-go QR scanning for teachers) alongside one-click Excel (xlsx) report exports."
             ]
           },
           {
@@ -150,6 +150,16 @@ export const en = {
             responsibilities: [
               "Implemented vector search and semantic retrieval",
               "Optimized prompt templates for accuracy"
+            ]
+          },
+          {
+            name: "Chatbot Text2SQL — AI Data Analyst",
+            description: "A comprehensive AI Data Analyst assistant capable of converting natural language into complex database queries (Text-to-SQL). This system automates data synthesis, dynamically generates intelligent, cohesive statistical dashboards, and recommends deep query optimization techniques.",
+            responsibilities: [
+              "Architected a robust Text-to-SQL translation pipeline using LLMs, enabling stakeholders to uncover instant business insights through natural dialogue rather than manual data extraction",
+              "Built an automated schema and metadata extraction engine, empowering the platform with plug-and-play flexibility to operate over any database natively without prior seeding or manual mapping",
+              "Engineered an automated dynamic dashboard generation module that seamlessly transforms raw data streams into highly interactive, multifaceted visual reports",
+              "Spearheaded the integration of structural query performance monitoring and optimization regimes, significantly reducing computational overhead while fortifying defenses against SQL Injection vulnerabilities"
             ]
           }
         ]

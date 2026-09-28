@@ -61,7 +61,7 @@ export const vi: typeof en = {
           },
           {
             name: "Eduprompt",
-            description: "Nền tảng học AI giúp sinh viên nắm vững cách ra lệnh cho AI (prompt engineering) qua phản hồi định lượng, chấm điểm qua tương đồng embedding và gợi ý từ LLM.",
+            description: "Eduprompt là hệ thống hỗ trợ viết prompt thông qua AI sinh ảnh và hệ thống đánh giá. Giáo viên ra đề bằng cách viết prompt để tạo ra hình ảnh mẫu. Học sinh nhận đề bài là hình ảnh mẫu và cần viết prompt để sinh ra hình ảnh giống nhất. Để đánh giá độ chính xác, cả hình ảnh mẫu và hình ảnh của học sinh được chuyển đổi thành vector nhúng (embedding) bằng mô hình CLIP, sau đó so sánh độ tương đồng bằng cosine.",
             responsibilities: [
               "Thiết kế và triển khai công cụ chấm điểm dựa trên độ tương đồng embedding giữa kết quả của học viên và hình ảnh mục tiêu của giáo viên",
               "Điều phối các hệ thống suy luận phức tạp bao gồm xử lý ảnh mã hóa base64 và tạo mô tả ảnh (vision-to-captioning) qua RunPod API",
@@ -140,10 +140,10 @@ export const vi: typeof en = {
             name: "Discipline QR — Quản lý kỷ luật học đường",
             description: "Hệ thống quản lý kỷ luật chuyên biệt cho học sinh cho phép đánh giá nội quy ngay lập tức thông qua quét mã QR, theo dõi minh bạch và tích hợp trợ lý AI để tra cứu thời gian thực.",
             responsibilities: [
-              "Phát triển mô-đun quét lỗi bằng AI tốc độ cao giúp lưu trữ lỗi kỷ luật và thưởng điểm ngay lập tức",
-              "Tích hợp hệ thống nhật ký sửa đổi (audit logging) đảm bảo tính minh bạch dữ liệu cho quản trị viên nhà trường và phụ huynh",
-              "Xây dựng trợ lý ảo AI chuyên biệt xử lý các thắc mắc về nội quy và hỗ trợ sự cố, giảm bớt thủ tục cứng nhắc",
-              "Thiết kế giao diện di động cho phép giáo viên quản lý lỗi dễ dàng khi di chuyển"
+              "Tích hợp quét mã QR: Sử dụng html5-qrcode biến điện thoại thành máy quét thẻ học sinh trực tiếp trên trình duyệt, rút ngắn thời gian điểm danh và ghi nhận vi phạm.",
+              "Trợ lý AI phân tích nề nếp: Kết nối OpenAI API để tạo ra chatbot tiếng Việt. Chatbot này có thể tự đọc dữ liệu (đi muộn, lỗi đồng phục, v.v.) và trả lời các thống kê ngay lập tức khi giáo viên hỏi.",
+              "Quản lý bảo mật & Lưu lịch sử thao tác: Dùng NextAuth để làm tính năng phân quyền đăng nhập (chỉ quản lý mới được dùng). Xây dựng cơ sở dữ liệu lưu lại toàn bộ lịch sử ai đã trừ điểm, ai đã vi phạm (Audit Log) để đảm bảo minh bạch.",
+              "Xuất báo cáo tự động & Giao diện di động: Thiết kế giao diện hoàn toàn tương thích với điện thoại bằng Tailwind CSS (giúp giáo viên vừa đi vừa quét QR dễ dàng), đồng thời hỗ trợ xuất nhanh bảng điểm ra file Excel (xlsx)."
             ]
           },
           {
@@ -152,6 +152,16 @@ export const vi: typeof en = {
             responsibilities: [
               "Triển khai tìm kiếm vector và trích xuất ngữ nghĩa",
               "Tối ưu hóa các mẫu câu hỏi (prompt) để tăng độ chính xác"
+            ]
+          },
+          {
+            name: "Chatbot Text2SQL — AI Data Analyst",
+            description: "Trợ lý AI phân tích dữ liệu chuyên nghiệp (AI Data Analyst) có khả năng chuyển ngữ tự nhiên thành các câu lệnh truy vấn dữ liệu (Text-to-SQL) phức tạp. Hệ thống tự động hóa quy trình tổng hợp dữ liệu, thiết kế nên các bảng điều khiển (dashboard) thống kê thông minh, sắc nét và đề xuất giải pháp tối ưu hóa truy vấn chuyên sâu.",
+            responsibilities: [
+              "Thiết kế kiến trúc chuyển đổi Text-to-SQL thông minh, giúp người dùng bóc tách insight kinh doanh ngay lập tức thông qua thao tác hỏi đáp tự nhiên thay vì thao tác trích xuất dữ liệu rườm rà",
+              "Xây dựng cơ chế trích xuất tự động cấu trúc lược đồ (Schema Extraction) từ cơ sở dữ liệu, cấp quyền cho hệ thống hoạt động theo nguyên lý cắm-và-chạy (plug-and-play) trên mọi hệ quản trị cơ sở dữ liệu mà không cần định nghĩa dữ liệu từ trước",
+              "Phát triển module kiến tạo Dashboard phân tích động – tự động biến đổi các luồng dữ liệu thô thành hệ thống biểu đồ trực quan, hiện đại và có tính tương tác cao",
+              "Tiên phong tích hợp quy trình giám sát và tối ưu hóa hiệu suất truy vấn (Query Optimization), góp phần giảm thiểu tài nguyên hệ thống và củng cố vững chắc bức tường phòng thủ chống lại SQL Injection"
             ]
           }
         ]
