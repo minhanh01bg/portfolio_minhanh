@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { preload } from "react-dom";
 import "./fonts.css";
 import "./globals.css";
 import Starfield from "@/components/Starfield";
@@ -31,19 +32,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  for (const name of preloadFonts) {
+    preload(`/fonts/${name}.woff2`, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
+
   return (
     <html lang="vi">
       <body>
-        {preloadFonts.map((name) => (
-          <link
-            key={name}
-            rel="preload"
-            href={`/fonts/${name}.woff2`}
-            as="font"
-            type="font/woff2"
-            crossOrigin="anonymous"
-          />
-        ))}
         <Starfield />
         <LanguageProvider>{children}</LanguageProvider>
       </body>
