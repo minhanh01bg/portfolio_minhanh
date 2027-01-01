@@ -2,6 +2,7 @@
 
 import { CSSProperties, useEffect, useRef } from "react";
 import Rich from "@/components/Rich";
+import ToolSystem from "@/components/ToolSystem";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { jobs, type ProjectData } from "@/lib/content";
 
@@ -14,6 +15,7 @@ function Project({ data, copy }: { data: ProjectData; copy: ProjectCopy }) {
       {copy.name && <h4>{data.href ? <a href={data.href}>{copy.name}</a> : copy.name}</h4>}
       {copy.summary && <p>{copy.summary}</p>}
       {data.tech && <p className="tech">{data.tech}</p>}
+      {data.tools && <ToolSystem />}
       {copy.bullets && (
         <ul>
           {copy.bullets.map((bullet) => (

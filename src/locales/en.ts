@@ -2,7 +2,57 @@ export const en = {
   experience: {
     title: "Experience",
     present: "Present",
+    tools: {
+      label: "ReAct agent in the center, five tool groups orbiting it",
+      caption: "For each question the agent picks its own tools, reads the results and repeats until it has an answer, a chart, a report or an updated record.",
+      notes: {
+        text2sql: "metrics, filter, lookup",
+        rag: "company knowledge",
+        crud: "create, edit, delete records",
+        mcp: "per-request tools",
+        schema: "loaded only when needed",
+      },
+    },
     jobs: {
+      cmc: {
+        projects: {
+          legal: {
+            name: "C.AI Legal – Legal Search",
+            summary: "Helping build and optimize a search engine for Vietnamese legal documents: legislation, drafts, court judgments and precedents. Hybrid search combining BM25 with vector search, merged with RRF.",
+            bullets: [
+              "Built server-side pagination and two-phase highlighting: rank everything first, then highlight only the page being viewed. Internal benchmark at 50 concurrent users: **p50 down 47%** (3.7s → 2.0s), **throughput up 37%**.",
+              "**Cut response size by 92%** for content queries (page 20 of a 250-document set), with results checked against the old flow by golden tests.",
+              "Vietnamese query processing: context-aware diacritic restoration, i/y spelling variants. On a 613-query set, queries keeping correct diacritics rose from **571 to 586**.",
+              "Added title search for judgments and precedents; fixed the document number and issuing level filters.",
+              "Expanded the search evaluation set by 75 cases to **1,156 cases**, with Precision@5, NDCG@5 and MRR@10.",
+            ],
+          },
+        },
+      },
+      oneoffice: {
+        projects: {
+          assistant: {
+            name: "1Assistant",
+            summary: "An AI agent that answers questions and acts directly on the 1Office ERP, peaking at 4,700+ users in 09/2026.",
+            bullets: [
+              "Built **10+ tools** and a mechanism that attaches tools dynamically per request. Reporting runs in its own sub-graph: the LLM plans queries over multi-page data fetched in parallel.",
+              "Designed flows to look up, aggregate, chart and create/edit/delete records across **10+ modules**: HR, timekeeping, payroll, projects, CRM, finance, inventory.",
+              "Optimized context: Dynamic Tool Selection, On-demand Schema Loading, Document Reranking; large outputs become paginated artifacts.",
+              "Wrote **140+ unit tests** and a bench of **107 scenarios** scoring trajectories combined with an LLM judge, tracked with Langfuse.",
+            ],
+          },
+          platform: {
+            name: "1Office AI Agent platform",
+            summary: "8 agents for Q&A, form filling, application review, meetings, recruitment and payroll. Has served 17,000+ users at 1,100+ businesses with 480,000+ runs.",
+            bullets: [
+              "**1AI FORM:** OCR and LLM structured extraction read ID cards, CVs and scans to fill forms; masks PII and detects prompt injection via hidden text. After 2 weeks: **250 users at 174 businesses**.",
+              "Version 2 reads **72/72 fields** correctly on the sample set (v1: 68/72) and creates a profile from a CV **55% faster**.",
+              "**Monitor:** reviews requests against company policy, **116,000+ runs**; the summary appears after about 10s instead of 70s.",
+              "RAG for e-contract review: kNN + BM25, reranker, then an LLM grader.",
+            ],
+          },
+        },
+      },
       physcode: {
         more: "Mosyne AI and Eduprompt",
         projects: {

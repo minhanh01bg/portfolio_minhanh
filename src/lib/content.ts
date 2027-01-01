@@ -11,10 +11,12 @@ export type ProjectData = {
   id: string;
   href?: string;
   tech?: string;
+  /** Dự án có sơ đồ hệ công cụ quay quanh agent. */
+  tools?: boolean;
 };
 
 export type JobData = {
-  id: "physcode" | "hyperlogy" | "aisoft";
+  id: "cmc" | "oneoffice" | "physcode" | "hyperlogy" | "aisoft";
   company: string;
   role: string;
   from: string;
@@ -27,7 +29,44 @@ export type JobData = {
   more?: ProjectData[];
 };
 
+/** Năm nhóm công cụ của 1Assistant; chú thích nằm ở dict.experience.tools.notes. */
+export const toolGroups = [
+  { id: "text2sql", name: "Text-to-SQL", color: "#9cc4ff" },
+  { id: "rag", name: "RAG", color: "#7fe0d2" },
+  { id: "crud", name: "CRUD", color: "#ffb48a" },
+  { id: "mcp", name: "MCP", color: "#e9dcc0" },
+  { id: "schema", name: "Schema", color: "#b9c3d8" },
+] as const;
+
 export const jobs: JobData[] = [
+  {
+    id: "cmc",
+    company: "CMC AIX",
+    role: "AI Engineer",
+    from: "12/2026",
+    to: null,
+    x: 62,
+    projects: [{ id: "legal", tech: "Python, FastAPI, Elasticsearch, Milvus, Redis, GitLab CI" }],
+  },
+  {
+    id: "oneoffice",
+    company: "1Office",
+    role: "AI Engineer",
+    from: "12/2025",
+    to: "12/2026",
+    x: 14,
+    projects: [
+      {
+        id: "assistant",
+        tech: "LangGraph, ReAct, JSON Schema, MCP, OpenAI Responses API, Gemini, MongoDB, Redis, Langfuse",
+        tools: true,
+      },
+      {
+        id: "platform",
+        tech: "LangGraph, MCP, Gemini, OCR, Elasticsearch, Redis, Langfuse, PHP, JavaScript",
+      },
+    ],
+  },
   {
     id: "physcode",
     company: "Physcode",

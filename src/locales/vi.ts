@@ -4,7 +4,57 @@ export const vi: typeof en = {
   experience: {
     title: "Kinh nghiệm",
     present: "Hiện tại",
+    tools: {
+      label: "ReAct agent ở giữa, năm nhóm công cụ quay quanh",
+      caption: "Với mỗi câu hỏi, agent tự chọn công cụ, đọc kết quả rồi lặp lại cho tới khi có câu trả lời, biểu đồ, báo cáo hoặc bản ghi được cập nhật.",
+      notes: {
+        text2sql: "số liệu, filter, lookup",
+        rag: "tri thức doanh nghiệp",
+        crud: "tạo, sửa, xóa bản ghi",
+        mcp: "công cụ theo request",
+        schema: "chỉ nạp khi cần",
+      },
+    },
     jobs: {
+      cmc: {
+        projects: {
+          legal: {
+            name: "C.AI Legal – Legal Search",
+            summary: "Tham gia phát triển và tối ưu công cụ tìm kiếm văn bản pháp luật Việt Nam: văn bản quy phạm, dự thảo, bản án và án lệ. Hybrid search kết hợp BM25 với vector search, gộp bằng RRF.",
+            bullets: [
+              "Làm phân trang phía server và highlight hai pha: xếp hạng toàn bộ trước, chỉ highlight trang đang xem. Benchmark nội bộ ở 50 người dùng đồng thời: **p50 giảm 47%** (3,7s → 2,0s), **thông lượng tăng 37%**.",
+              "**Giảm 92% kích thước phản hồi** với truy vấn nội dung (trang 20 trên tập 250 văn bản), đối chiếu kết quả với luồng cũ bằng golden test.",
+              "Xử lý truy vấn tiếng Việt: khôi phục dấu theo ngữ cảnh, biến thể chính tả i/y. Trên bộ 613 câu, số câu giữ đúng dấu tăng từ **571 lên 586**.",
+              "Bổ sung tìm bản án, án lệ theo tiêu đề; sửa bộ lọc số hiệu và cấp ban hành.",
+              "Mở rộng bộ đánh giá tìm kiếm thêm 75 ca, lên **1.156 ca**, với Precision@5, NDCG@5 và MRR@10.",
+            ],
+          },
+        },
+      },
+      oneoffice: {
+        projects: {
+          assistant: {
+            name: "1Assistant",
+            summary: "AI Agent hỏi đáp và thao tác trực tiếp trên ERP 1Office, cao điểm 4.700+ người dùng trong tháng 09/2026.",
+            bullets: [
+              "Xây dựng **10+ tool** và cơ chế gắn tool động theo từng request. Báo cáo chạy trong sub-graph riêng: LLM lập query plan trên dữ liệu nhiều trang lấy song song.",
+              "Thiết kế luồng tra cứu, tổng hợp, vẽ biểu đồ, tạo/sửa/xóa bản ghi trên **10+ phân hệ**: nhân sự, chấm công, lương, dự án, CRM, tài chính, kho.",
+              "Tối ưu context: Dynamic Tool Selection, On-demand Schema Loading, Document Reranking; output lớn chuyển thành artifact phân trang.",
+              "Viết **140+ unit test** và bench **107 kịch bản** chấm trajectory kết hợp LLM judge, theo dõi bằng Langfuse.",
+            ],
+          },
+          platform: {
+            name: "Nền tảng AI Agent 1Office",
+            summary: "8 agent cho hỏi đáp, điền form, kiểm duyệt hồ sơ, cuộc họp, tuyển dụng, bảng lương. Đã phục vụ 17.000+ người dùng tại 1.100+ doanh nghiệp với 480.000+ lượt chạy.",
+            bullets: [
+              "**1AI FORM:** OCR và LLM structured extraction đọc CCCD, CV, bản scan để điền form; che PII, phát hiện prompt injection bằng chữ ẩn. Sau 2 tuần có **250 người dùng tại 174 doanh nghiệp**.",
+              "Bản v2 đọc đúng **72/72 trường** trên bộ mẫu (v1: 68/72), tạo hồ sơ từ CV **nhanh hơn 55%**.",
+              "**Monitor:** kiểm duyệt đơn từ theo chính sách công ty, **116.000+ lượt**; tóm tắt hiện sau khoảng 10s thay vì 70s.",
+              "RAG kiểm duyệt hợp đồng điện tử: kNN + BM25, reranker, rồi LLM grader.",
+            ],
+          },
+        },
+      },
       physcode: {
         more: "Mosyne AI và Eduprompt",
         projects: {
