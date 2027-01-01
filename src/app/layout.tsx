@@ -32,8 +32,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className="dark">
-      <body className="antialiased">
+    <html lang="vi">
+      <body>
         {preloadFonts.map((name) => (
           <link
             key={name}
