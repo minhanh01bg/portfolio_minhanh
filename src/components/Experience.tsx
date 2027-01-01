@@ -1,324 +1,127 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import Image from "next/image"
-import { motion, AnimatePresence } from "framer-motion"
-import { cardItem, sectionContainer } from "@/lib/motion"
-import {
-  Code2,
-  BadgeCheck,
-  Calendar,
-  MapPin,
-  Clock,
-  Monitor,
-  ExternalLink,
-  ChevronDown,
-  ChevronUp,
-  Briefcase
-} from "lucide-react"
-import { useLanguage } from "@/contexts/LanguageContext"
+import { CSSProperties, useEffect, useRef } from "react";
+import Rich from "@/components/Rich";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { jobs, type ProjectData } from "@/lib/content";
 
-type ExperienceProject = {
-  name: string
-  tech: string[]
-  description: string
-  responsibilities?: string[]
-  href?: string
-}
+type ProjectCopy = { name?: string; summary?: string; bullets?: string[] };
+type JobCopy = { more?: string; projects: Record<string, ProjectCopy> };
 
-type ExperienceItem = {
-  role: string
-  company: string
-  companyLogo?: string
-  period: string
-  location?: string
-  workType?: string
-  employmentType?: string
-  summary: string
-  projects: ExperienceProject[]
-}
-
-const timeline: ExperienceItem[] = [
-  {
-    role: "AI/ML Engineer",
-    company: "Physcode",
-    companyLogo: "/physcode-logo.webp",
-    period: "Sep 2024 — Present",
-    location: "Hanoi, Vietnam",
-    workType: "Onsite",
-    employmentType: "Full-time",
-    summary: "",
-    projects: [
-      {
-        name: "Agentic AI Chatbot Platform",
-        description: "",
-        tech: ["Python", "FastAPI", "LangGraph", "LangChain", "OpenAI Whisper", "Streaming TTS", "Qdrant (Hybrid)", "BM25", "RRF Fusion", "LLMListwiseRerank", "LangSmith", "MongoDB", "WebSocket", "Asyncio, Docker"],
-        href: "https://chatboz.com",
-      },
-      {
-        name: "Mosyne AI",
-        description: "",
-        tech: ["Python", "Stable Diffusion", "FLUX.1 dev", "Runpod", "ComfyUI", "FastAPI", "OpenCV", "Pillow", "NumPy", "aiohttp", "AWS S3", "MongoDB", "LangChain, Docker"],
-        href: "https://mosyne.ai/",
-      },
-      {
-        name: "Eduprompt",
-        description: "",
-        tech: ["Python", "FastAPI", "LangChain", "OpenAI", "RunPod", "Pydantic v2", "PIL", "NumPy", "MongoDB", "JWT", "AWS S3", "Docker"],
-      }
-    ],
-  },
-  {
-    role: "AI Engineer",
-    company: "Hyperlogy",
-    period: "",
-    summary: "",
-    projects: [
-      {
-        name: "AI eKYC for Banking",
-        description: "",
-        tech: ["Python", "TensorFlow", "PyTorch", "OpenCV", "FastAPI", "Docker"],
-      },
-      {
-        name: "Facial Recognition Attendance System",
-        description: "",
-        tech: ["Python", "C++", "TensorFlow", "OpenCV", "ONNX", "Edge Computing"],
-      }
-    ],
-  },
-  {
-    role: "AI Engineer",
-    company: "AI Soft",
-    period: "",
-    summary: "",
-    projects: [
-      {
-        name: "AI KC IoT",
-        description: "",
-        tech: ["Python", "Scikit", "PyTorch", "FastAPI", "MongoDB", "Docker"],
-      },
-      {
-        name: "LLM Evaluation Framework",
-        description: "",
-        tech: ["Python", "LangChain", "OpenAI API", "Pandas", "Pytest", "FastAPI"],
-      }
-    ],
-  },
-  {
-    role: "Fullstack Web & AI Developer",
-    company: "Freelance & Open Source",
-    period: "2023 — 2024",
-    location: "Remote",
-    workType: "Remote",
-    employmentType: "Freelance",
-    summary: "",
-    projects: [
-      {
-        name: "Discipline QR — Educational Conduct Management",
-        tech: ["Next.js", "QR Code Engine", "LangChain", "FastAPI", "PostgreSQL", "Tailwind CSS"],
-        description: "",
-        href: "https://disciplineqrhht.com/",
-      },
-      {
-        name: "Enterprise RAG Assistant",
-        tech: ["LangChain", "FastAPI", "PostgreSQL", "Next.js"],
-        description: "",
-      },
-      {
-        name: "Chatbot Text2SQL — AI Data Analyst",
-        tech: ["Python", "FastAPI", "PostgreSQL", "LangChain", "LLM", "React", "Recharts"],
-        description: "",
-      }
-    ],
-  },
-]
-
-export default function Experience() {
-  const { t } = useLanguage()
-
-  const localizedTimeline = (t("experience.items") as ExperienceItem[]).map((item, idx) => ({
-    ...item,
-    companyLogo: timeline[idx]?.companyLogo,
-    projects: item.projects.map((proj: ExperienceProject, pIdx: number) => ({
-      ...proj,
-      tech: timeline[idx]?.projects[pIdx]?.tech || [],
-      href: timeline[idx]?.projects[pIdx]?.href
-    }))
-  }))
-
+function Project({ data, copy }: { data: ProjectData; copy: ProjectCopy }) {
   return (
-    <section id="experience" className="w-full max-w-[72rem] mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-24">
-      <motion.div
-        variants={sectionContainer}
-        initial="hidden"
-        animate="visible"
-        className="space-y-12"
-      >
-        <header className="space-y-4">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-400 text-xs font-medium uppercase tracking-wider">
-            {t("experience.tag")}
-          </div>
-          <h2 className="text-4xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">{t("experience.title")}</h2>
-          <p className="text-lg text-slate-500 dark:text-white/50 max-w-2xl leading-relaxed">
-            {t("experience.description")}
-          </p>
-        </header>
-
-        <div className="space-y-16">
-          {localizedTimeline.map((item, idx) => (
-            <ExperienceCard key={item.company + item.role} item={item} isFirst={idx === 0} />
+    <div className="p">
+      {copy.name && <h4>{data.href ? <a href={data.href}>{copy.name}</a> : copy.name}</h4>}
+      {copy.summary && <p>{copy.summary}</p>}
+      {data.tech && <p className="tech">{data.tech}</p>}
+      {copy.bullets && (
+        <ul>
+          {copy.bullets.map((bullet) => (
+            <li key={bullet}>
+              <Rich text={bullet} />
+            </li>
           ))}
-        </div>
-      </motion.div>
-    </section>
-  )
-}
-
-function ExperienceCard({ item, isFirst }: { item: ExperienceItem; isFirst: boolean }) {
-  return (
-    <motion.article
-      variants={cardItem}
-      className={`group relative ${isFirst ? 'opacity-100' : 'opacity-90 hover:opacity-100'} transition-opacity duration-300`}
-    >
-      <div className="relative rounded-3xl border border-slate-200 dark:border-white/10 bg-slate-100 dark:bg-white/[0.02] p-8 backdrop-blur-sm overflow-hidden transition-all duration-500 hover:border-slate-200 dark:hover:border-white/20 hover:bg-slate-100 dark:hover:bg-white/[0.04] shadow-2xl">
-        {/* Company Header */}
-        <div className="flex flex-col md:flex-row md:items-start justify-between gap-6 pb-8 border-b border-slate-200 dark:border-white/5">
-          <div className="flex items-start gap-5">
-            <div className="relative h-16 w-16 rounded-2xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center overflow-hidden shadow-inner shrink-0 group-hover:border-emerald-500/30 transition-colors">
-              {item.companyLogo ? (
-                <Image src={item.companyLogo} alt={item.company} fill className="object-contain" />
-              ) : (
-                <Briefcase className="w-8 h-8 text-slate-500 dark:text-white/20 group-hover:text-slate-400/50 transition-colors" />
-              )}
-            </div>
-            <div className="space-y-1">
-              <h3 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">{item.company}</h3>
-              <p className="text-xl font-semibold text-slate-500 dark:text-white/80">{item.role}</p>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-            <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-white/40 font-medium">
-              <Calendar className="w-4 h-4 text-slate-500 dark:text-white/30" />
-              <span>{item.period}</span>
-            </div>
-            {item.location && (
-              <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-white/40 font-medium">
-                <MapPin className="w-4 h-4 text-slate-500 dark:text-white/30" />
-                <span>{item.location}</span>
-              </div>
-            )}
-            {item.employmentType && (
-              <div className="flex items-center gap-2 text-sm text-slate-500 dark:text-white/40 font-medium">
-                <Clock className="w-4 h-4 text-slate-500 dark:text-white/30" />
-                <span>{item.employmentType}</span>
-              </div>
-            )}
-            {item.workType && (
-              <div className="flex items-center gap-2 text-xs px-2.5 py-1 rounded-md bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-500 dark:text-white/40 font-semibold uppercase tracking-wider">
-                <Monitor className="w-3.5 h-3.5 text-slate-500 dark:text-white/30 mr-1.5" />
-                {item.workType}
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Projects Section */}
-        <div className="mt-10 space-y-12">
-          {item.projects.map((project) => (
-            <ProjectEntry key={project.name} project={project} />
-          ))}
-        </div>
-      </div>
-    </motion.article>
-  )
-}
-
-function ProjectEntry({ project }: { project: ExperienceProject }) {
-  const { t } = useLanguage()
-  const [showRes, setShowRes] = useState(false)
-
-  return (
-    <div className="relative group/project border-l-2 border-slate-200 dark:border-white/5 pl-8 ml-1 transition-colors hover:border-slate-500/20">
-      <div className="flex flex-col gap-5">
-        {/* Project Title Row */}
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500 rotate-45 shadow-[0_0_10px_rgba(16,185,129,0.3)]" />
-            <h4 className="text-xl font-bold text-slate-900 dark:text-white group-hover/project:text-slate-900 dark:project:text-white transition-colors tracking-tight">
-              {project.name}
-            </h4>
-          </div>
-          {project.href && (
-            <a
-              href={project.href}
-              target="_blank"
-              rel="noreferrer"
-              className="flex items-center gap-1.5 text-xs font-bold text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white uppercase tracking-widest transition-colors duration-300"
-            >
-              <span>{t("experience.viewProject")}</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          )}
-        </div>
-
-        <p className="text-base text-slate-500 dark:text-white/50 leading-relaxed max-w-4xl">
-          {project.description}
-        </p>
-
-        {/* Tech Stack */}
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white/80 transition-colors uppercase tracking-[0.2em]">
-            <Code2 className="w-4 h-4" />
-            <span>{t("experience.technologies")}</span>
-          </div>
-          <div className="flex flex-wrap gap-x-4 gap-y-2">
-            {project.tech.map((t) => (
-              <span key={t} className="text-sm text-slate-500 dark:text-white/30 font-medium hover:text-slate-500 dark:hover:text-white/60 transition-colors">
-                {t}
-              </span>
-            ))}
-          </div>
-        </div>
-
-        {/* Responsibilities */}
-        {project.responsibilities && (
-          <div className="space-y-4 pt-2">
-            <button
-              onClick={() => setShowRes(!showRes)}
-              className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white/60 group/btn transition-colors hover:text-slate-600 dark:hover:text-white"
-            >
-              {showRes ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
-              <span className="uppercase tracking-widest">{showRes ? t("experience.hideRes") : t("experience.showRes")}</span>
-            </button>
-
-            <AnimatePresence initial={false}>
-              {showRes && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: "auto", opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-                  className="overflow-hidden"
-                >
-                  <div className="flex items-center gap-4 mb-4">
-                    <BadgeCheck className="w-4 h-4 text-slate-900 dark:text-white/60" />
-                    <span className="text-[10px] font-bold text-slate-900 dark:text-white/40 uppercase tracking-[0.2em]">{t("experience.keyRes")}</span>
-                  </div>
-                  <ul className="space-y-3">
-                    {project.responsibilities.map((resp, i) => (
-                      <li key={i} className="relative text-sm text-slate-500 dark:text-white/40 leading-relaxed pl-5 transition-colors hover:text-slate-900 dark:hover:text-white">
-                        <span className="absolute left-0 top-[0.7em] h-1.5 w-1.5 rounded-full bg-emerald-500/30" />
-                        {resp}
-                      </li>
-                    ))}
-                  </ul>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-        )}
-      </div>
+        </ul>
+      )}
     </div>
-  )
+  );
+}
+
+/** Các công ty là những ngôi sao nối thành chòm, đường nối sáng dần theo cuộn. */
+export default function Experience() {
+  const { lang, dict } = useLanguage();
+  const listRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const items = [...list.querySelectorAll<HTMLElement>(".job")];
+    const [base, lit] = [...list.querySelectorAll<SVGPathElement>(":scope > svg path")];
+    let points: [number, number][] = [];
+    let length = 0;
+
+    const light = () => {
+      const front = window.innerHeight * 0.62 - list.getBoundingClientRect().top;
+      let drawn = 0;
+      points.forEach(([x, y], i) => {
+        items[i].classList.toggle("hot", front > y);
+        if (!i) return;
+        const [px, py] = points[i - 1];
+        const k = Math.max(0, Math.min(1, (front - py) / (y - py)));
+        drawn += k * Math.hypot(x - px, y - py);
+      });
+      lit.style.strokeDashoffset = String(length - drawn);
+    };
+
+    const wire = () => {
+      const origin = list.getBoundingClientRect();
+      points = items.map((item) => {
+        const r = item.querySelector(".node")!.getBoundingClientRect();
+        return [r.left - origin.left, r.top - origin.top];
+      });
+      const d = "M" + points.map((p) => p.join(" ")).join("L");
+      base.setAttribute("d", d);
+      lit.setAttribute("d", d);
+      length = lit.getTotalLength();
+      lit.style.strokeDasharray = String(length);
+      light();
+    };
+
+    const observer = new ResizeObserver(wire);
+    observer.observe(list);
+    window.addEventListener("scroll", light, { passive: true });
+    window.addEventListener("resize", wire);
+    list.addEventListener("toggle", wire, true);
+    wire();
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", light);
+      window.removeEventListener("resize", wire);
+      list.removeEventListener("toggle", wire, true);
+    };
+  }, [lang]);
+
+  return (
+    <section id="kn" style={{ paddingTop: 40 }}>
+      <h2>{dict.experience.title}</h2>
+      <div className="jobs" ref={listRef}>
+        <svg aria-hidden="true">
+          <path />
+          <path className="lit" />
+        </svg>
+        {jobs.map((job) => {
+          const copy: JobCopy = dict.experience.jobs[job.id];
+          return (
+            <div key={job.id} className="job" style={{ "--x": `${job.x}px` } as CSSProperties}>
+              <span className="node">
+                <i />
+              </span>
+              <div className="co">
+                <h3>{job.company}</h3>
+                <p className="when">
+                  {job.from} – {job.to ?? dict.experience.present}
+                  <br />
+                  {job.role}
+                </p>
+              </div>
+              <div>
+                {job.projects.map((project) => (
+                  <Project key={project.id} data={project} copy={copy.projects[project.id]} />
+                ))}
+                {job.more && (
+                  <details>
+                    <summary>{copy.more}</summary>
+                    {job.more.map((project) => (
+                      <Project key={project.id} data={project} copy={copy.projects[project.id]} />
+                    ))}
+                  </details>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
 }

@@ -12,9 +12,7 @@ export default function Home() {
       <main>
         <Hero />
         <div className="w">
-          <div id="kn">
-            <Experience />
-          </div>
+          <Experience />
           <div id="da">
             <Projects />
           </div>
