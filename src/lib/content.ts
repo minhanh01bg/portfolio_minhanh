@@ -111,3 +111,42 @@ export const jobs: JobData[] = [
     more: [{ id: "iot" }, { id: "llmeval" }],
   },
 ];
+
+export const featuredProject = {
+  name: "ccgram edition",
+  from: "09/2026",
+  tech: "Python asyncio, MCP, bubblewrap, SQLite FTS5, React, TypeScript",
+  image: "/space/p0.webp",
+};
+
+/** Mô tả nằm ở dict.projects.items theo cùng id. */
+export const sideProjects = [
+  {
+    id: "disciplineqr",
+    name: "Discipline QR",
+    href: "https://disciplineqrhht.com",
+    tech: "Next.js, FastAPI",
+    image: "/space/p1.webp",
+  },
+  {
+    id: "text2sql",
+    name: "Chatbot Text2SQL",
+    href: null,
+    tech: "LangChain, FastAPI, PostgreSQL",
+    image: "/space/p2.webp",
+  },
+  {
+    id: "enjoyreading",
+    name: "Enjoy Reading",
+    href: null,
+    tech: "FastAPI, LangChain, PostgreSQL",
+    image: "/space/p3.webp",
+  },
+  {
+    id: "resumeparser",
+    name: "AI Resume Parser",
+    href: null,
+    tech: "LangChain, FastAPI, PostgreSQL",
+    image: "/space/p4.webp",
+  },
+] as const;

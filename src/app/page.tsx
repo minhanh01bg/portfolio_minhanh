@@ -13,9 +13,7 @@ export default function Home() {
         <Hero />
         <div className="w">
           <Experience />
-          <div id="da">
-            <Projects />
-          </div>
+          <Projects />
           <div id="hv">
             <Education />
           </div>

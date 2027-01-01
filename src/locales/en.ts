@@ -150,23 +150,22 @@ export const en = {
     ]
   },
   projects: {
-    tag: "Creative Portfolio",
-    title: "Personal side projects",
-    description: "Exploration of AI capabilities through independent builds, experimental tools, and open-source contributions.",
-    moreBuilds: "More builds & experiments",
-    footer: "Interested in the architecture behind these? I'm always open to discussing technical trade-offs and design decisions.",
-    items: [
-      {
-        title: "Enjoy reading – E-commerce web integrated with AI Chatbot",
-        description: "Developed an e-commerce platform integrated with AI product recommendations and an AI consultation chatbot. Built the backend with FastAPI, designed the PostgreSQL database, and implemented APIs for the entire system. Deployed AI recommendation engine driven by user profiling.",
-        impact: "Delivered highly intelligent, personalized shopping and conversational experiences."
+    title: "Personal and freelance projects",
+    items: {
+      ccgram: {
+        summary: "A harness that orchestrates AI coding agents over Telegram and the web. An orchestrator agent plans, delegates to Claude/Codex workers, then checks their results against the real git diff.",
+        bullets: [
+          "**43 MCP tools**, each worker runs in its own git worktree, with budgets and a review step.",
+          "Per-worker permissions; the OS sandbox blocks 18 credential paths.",
+          "Own coding agent on an OpenAI-compatible API; memory shared between Claude and Codex.",
+          "10 security audit agents running in parallel; the test suite grew from 4,374 to **8,500+**.",
+        ],
       },
-      {
-        title: "AI Resume Parser",
-        description: "LLM pipeline that ingests PDFs, structures candidate profiles, and ranks via bespoke evaluation loops.",
-        impact: "Cuts recruiter triage time by 70%."
-      }
-    ]
+      disciplineqr: { summary: "School discipline management with QR codes, with an AI lookup assistant." },
+      text2sql: { summary: "Ask your data in Vietnamese and get report dashboards generated automatically." },
+      enjoyreading: { summary: "E-commerce website with an advisory chatbot and behavior-based recommendations." },
+      resumeparser: { summary: "Reads PDF CVs, structures the profiles and ranks candidates." },
+    },
   },
   contact: {
     tag: "Contact",

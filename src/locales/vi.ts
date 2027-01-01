@@ -152,23 +152,22 @@ export const vi: typeof en = {
     ]
   },
   projects: {
-    tag: "Hồ sơ Sáng tạo",
-    title: "Các dự án cá nhân",
-    description: "Khám phá tiềm năng AI qua các sản phẩm tự chế, công cụ thực nghiệm và mã nguồn mở.",
-    moreBuilds: "Thêm phân tích & thực nghiệm",
-    footer: "Bạn có hứng thú với kiến trúc phía sau? Tôi luôn sẵn sàng trao đổi về các quyết định thiết kế và hệ thống.",
-    items: [
-      {
-        title: "Enjoy reading – Web e-commerce tích hợp AI Chatbot tư vấn sản phẩm",
-        description: "Phát triển nền tảng thương mại điện tử tích hợp AI recommendation và AI chatbot tư vấn sản phẩm. Xây dựng backend bằng FastAPI, thiết kế database PostgreSQL và API cho toàn hệ thống. Triển khai AI recommendation system dựa vào thông tin người dùng.",
-        impact: "Cung cấp trải nghiệm mua sắm thông minh với tính cá nhân hóa cao."
+    title: "Dự án cá nhân và freelance",
+    items: {
+      ccgram: {
+        summary: "Harness điều phối AI coding agent qua Telegram và web. Agent điều phối lập kế hoạch, giao việc cho các worker Claude/Codex, rồi đối chiếu kết quả với git diff thật.",
+        bullets: [
+          "**43 MCP tool**, mỗi worker chạy trong git worktree riêng, có ngân sách và bước review.",
+          "Phân quyền theo từng worker, OS sandbox chặn 18 đường dẫn credential.",
+          "Coding agent riêng trên OpenAI-compatible API; memory dùng chung giữa Claude và Codex.",
+          "10 agent audit bảo mật chạy song song; bộ test tăng từ 4.374 lên **8.500+**.",
+        ],
       },
-      {
-        title: "AI Resume Parser",
-        description: "Đường ống LLM xử lý PDF, cấu trúc hồ sơ ứng viên, và xếp hạng thông qua vòng lặp đánh giá chuyên biệt.",
-        impact: "Giảm 70% thời gian sàng lọc của nhà tuyển dụng."
-      }
-    ]
+      disciplineqr: { summary: "Quản lý kỷ luật trường học qua mã QR, có trợ lý AI tra cứu." },
+      text2sql: { summary: "Hỏi dữ liệu bằng tiếng Việt, tự sinh dashboard báo cáo." },
+      enjoyreading: { summary: "Website thương mại điện tử có chatbot tư vấn và gợi ý theo hành vi." },
+      resumeparser: { summary: "Đọc CV dạng PDF, cấu trúc hồ sơ và xếp hạng ứng viên." },
+    },
   },
   contact: {
     tag: "Liên hệ",
