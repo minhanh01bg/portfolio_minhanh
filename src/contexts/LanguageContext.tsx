@@ -1,37 +1,65 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from "react";
+import React, { createContext, useContext, useEffect, useSyncExternalStore, ReactNode } from "react";
 import { en } from "@/locales/en";
 import { vi } from "@/locales/vi";
 
-type Language = "en" | "vi";
-type Translations = typeof en;
+export type Language = "en" | "vi";
+
+const STORAGE_KEY = "app-lang";
+const listeners = new Set<() => void>();
+let current: Language | null = null;
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+/** Ngôn ngữ đã nhớ trong trình duyệt; mặc định tiếng Việt. */
+function getSnapshot(): Language {
+  if (current === null) {
+    try {
+      current = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "vi";
+    } catch {
+      current = "vi";
+    }
+  }
+  return current;
+}
+
+// Server và lần render đầu luôn là tiếng Việt để không lệch hydration.
+const getServerSnapshot = (): Language => "vi";
+
+function setLang(lang: Language) {
+  current = lang;
+  try {
+    localStorage.setItem(STORAGE_KEY, lang);
+  } catch {
+    // Trình duyệt chặn lưu trữ: chỉ giữ lựa chọn trong phiên này.
+  }
+  listeners.forEach((listener) => listener());
+}
 
 interface LanguageContextType {
   lang: Language;
-  setLang: (lang: Language) => void;
+  toggle: () => void;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   t: (path: string) => any;
-  dict: Translations;
+  dict: typeof en;
 }
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Language>("en");
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    const saved = localStorage.getItem("app-lang") as Language;
-    if (saved && (saved === "en" || saved === "vi")) {
-      setLang(saved);
-    }
-  }, []);
+    document.documentElement.lang = lang;
+  }, [lang]);
 
-  const handleSetLang = (newLang: Language) => {
-    setLang(newLang);
-    localStorage.setItem("app-lang", newLang);
-  };
-
+  const toggle = () => setLang(lang === "en" ? "vi" : "en");
   const dict = lang === "vi" ? vi : en;
 
   const t = (path: string) => {
@@ -46,7 +74,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <LanguageContext.Provider value={{ lang, setLang: handleSetLang, t, dict }}>
+    <LanguageContext.Provider value={{ lang, toggle, t, dict }}>
       {children}
     </LanguageContext.Provider>
   );

@@ -1,25 +1,6 @@
 import { en } from './en';
 
 export const vi: typeof en = {
-  sidebar: {
-    role: "Kỹ sư AI",
-    home: "Trang chủ",
-    about: "Giới thiệu",
-    experience: "Kinh nghiệm",
-    education: "Học vấn",
-    projects: "Dự án",
-    contact: "Liên hệ",
-    copyright: "© 2026 Vũ Minh Anh"
-  },
-  about: {
-    greeting: "Hi, I'm Vũ Minh Anh",
-    location: "Làm việc tại Hà Nội, Việt Nam 🇻🇳",
-    status: "Sẵn sàng làm việc",
-    description: "Tôi chuyên xây dựng các hệ thống trí tuệ nhân tạo (AI) thông minh với hiệu năng và trải nghiệm người dùng đặt lên hàng đầu. Từ các kiến trúc RAG tĩnh tạp đến các giao diện hoàn thiện, tôi cung cấp các giải pháp AI toàn diện từ đầu đến cuối.",
-    stackTag: "icon",
-    skillsTitle: "Kỹ năng & Công nghệ",
-    skillsDescription: "Một bộ công cụ toàn diện để xây dựng các ứng dụng hiện đại, với chuyên môn sâu về điều phối AI và lập trình full-stack."
-  },
   experience: {
     tag: "Hành trình sự nghiệp",
     title: "Kinh nghiệm Làm việc",
@@ -239,5 +220,20 @@ export const vi: typeof en = {
     sending: "Đang gửi...",
     sendBtn: "Gửi tin nhắn",
     success: "Gửi tin nhắn thành công!"
+  },
+  header: {
+    navLabel: "Điều hướng chính",
+    switchLabel: "Đổi ngôn ngữ",
+    nav: {
+      experience: "Kinh nghiệm",
+      projects: "Dự án",
+      skills: "Kỹ năng",
+      education: "Học vấn",
+      contact: "Liên hệ",
+    },
+  },
+  hero: {
+    lead: "AI Engineer tại Hà Nội. Tôi xây dựng AI agent làm việc trên dữ liệu doanh nghiệp, RAG, Text-to-SQL và tìm kiếm văn bản pháp luật, từ bản thử nghiệm tới production.",
+    portraitAlt: "Chân dung Vũ Minh Anh",
   }
 };

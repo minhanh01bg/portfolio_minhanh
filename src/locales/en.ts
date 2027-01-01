@@ -1,23 +1,4 @@
 export const en = {
-  sidebar: {
-    role: "AI Engineer",
-    home: "Home",
-    about: "About",
-    experience: "Experience",
-    education: "Education",
-    projects: "Projects",
-    contact: "Contact",
-    copyright: "© 2026 Vũ Minh Anh"
-  },
-  about: {
-    greeting: "Hi, I'm Vũ Minh Anh",
-    location: "Based in Hanoi, Vietnam 🇻🇳",
-    status: "Available for work",
-    description: "I specialize in building intelligent systems that prioritize performance and user experience. From complex RAG architectures to polished interfaces, I deliver end-to-end AI solutions.",
-    stackTag: "icon",
-    skillsTitle: "Skills & Technologies",
-    skillsDescription: "A comprehensive toolkit for building modern applications, with deep expertise in AI orchestration and full-stack development."
-  },
   experience: {
     tag: "Professional Journey",
     title: "Work Experience",
@@ -237,5 +218,20 @@ export const en = {
     sending: "Sending...",
     sendBtn: "Send message",
     success: "Message sent successfully!"
+  },
+  header: {
+    navLabel: "Main navigation",
+    switchLabel: "Switch language",
+    nav: {
+      experience: "Experience",
+      projects: "Projects",
+      skills: "Skills",
+      education: "Education",
+      contact: "Contact",
+    },
+  },
+  hero: {
+    lead: "AI Engineer in Hanoi. I build AI agents that work on enterprise data, RAG, Text-to-SQL and legal document search, from prototype to production.",
+    portraitAlt: "Portrait of Vũ Minh Anh",
   }
 };
