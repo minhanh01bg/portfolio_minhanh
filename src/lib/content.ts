@@ -150,3 +150,22 @@ export const sideProjects = [
     image: "/space/p4.webp",
   },
 ] as const;
+
+export const phone = { label: "0877 829 956", href: "tel:+84877829956" };
+
+/** Nhãn nhóm nằm ở dict.skills.groups theo cùng id. */
+export const skillGroups = [
+  { id: "ai", items: "AI Agent, RAG, Text-to-SQL, OCR, Prompt Engineering, LLM evaluation, Fine-tuning" },
+  {
+    id: "programming",
+    items: "Python (FastAPI, asyncio, Django/Flask), LangChain/LangGraph, PHP, JavaScript, C++",
+  },
+  { id: "data", items: "PostgreSQL, MongoDB, Redis, Elasticsearch, Milvus, Qdrant, Kafka, Docker, GCP, AWS" },
+  { id: "models", items: "OpenAI, Gemini, vLLM, Ollama, Unsloth, LLaMA Factory, Langfuse, LangSmith" },
+  { id: "process", items: "Git/GitLab CI, Agile/Scrum, Code Review" },
+] as const;
+
+export const certificates = [
+  { date: "03/2026", name: "JavaScript Advanced Certificate" },
+  { date: "10/2025", name: "Ubuntu with WSL Certificate" },
+];

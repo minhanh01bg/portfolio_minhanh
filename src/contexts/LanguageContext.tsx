@@ -45,8 +45,6 @@ function setLang(lang: Language) {
 interface LanguageContextType {
   lang: Language;
   toggle: () => void;
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  t: (path: string) => any;
   dict: typeof en;
 }
 
@@ -62,19 +60,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   const toggle = () => setLang(lang === "en" ? "vi" : "en");
   const dict = lang === "vi" ? vi : en;
 
-  const t = (path: string) => {
-    const keys = path.split(".");
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    let current: any = dict;
-    for (const key of keys) {
-      if (current === undefined || current[key] === undefined) return path;
-      current = current[key];
-    }
-    return current;
-  };
-
   return (
-    <LanguageContext.Provider value={{ lang, toggle, t, dict }}>
+    <LanguageContext.Provider value={{ lang, toggle, dict }}>
       {children}
     </LanguageContext.Provider>
   );

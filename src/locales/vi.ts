@@ -118,38 +118,9 @@ export const vi: typeof en = {
     },
   },
   education: {
-    tag: "Học vấn",
-    title: "Nền tảng khoa học máy tính vững chắc",
-    description: "Tư duy thuật toán kết hợp kinh nghiệm thực chiến giúp tôi dễ dàng hợp tác cùng các đội nghiên cứu, dữ liệu, và sản phẩm.",
-    focusLabel: "Tập trung",
-    items: [
-      {
-        degree: "Kỹ sư Công nghệ Thông tin",
-        institution: "PTIT",
-        period: "2019 — 2024",
-        focus: "Chuyên ngành hệ thống AI, hệ thống phân tán và nền tảng dữ liệu."
-      }
-    ],
-    certTag: "Chứng chỉ",
-    viewPdf: "Xem PDF ↗",
-    digitalCredentials: "Chứng chỉ Kỹ thuật số",
-    certificates: [
-      {
-        title: "Cấu trúc dữ liệu và giải thuật",
-        issuer: "Samsung",
-        description: "Nghiên cứu nâng cao lý thuyết đồ thị, tối ưu hóa và giải quyết bài toán quy mô lớn. (2020 — 2021)"
-      },
-      {
-        title: "Ubuntu và WSL",
-        issuer: "Canonical",
-        description: "Chứng chỉ Ubuntu chính thức bao gồm thiết lập WSL, các công cụ Linux và môi trường phát triển đa nền tảng."
-      },
-      {
-        title: "JavaScript Nâng cao",
-        issuer: "F8",
-        description: "Chứng chỉ JavaScript nâng cao về lập trình bất đồng bộ, ES6+, tương tác DOM và tối ưu hóa hiệu năng."
-      }
-    ]
+    title: "Học vấn và chứng chỉ",
+    ptit: "Học viện Công nghệ Bưu chính Viễn thông. Công nghệ Thông tin, chuyên ngành Công nghệ phần mềm, GPA 3.08",
+    algorithms: "Applications of Algorithm, PTIT và Samsung Electronics Vietnam",
   },
   projects: {
     title: "Dự án cá nhân và freelance",
@@ -170,23 +141,7 @@ export const vi: typeof en = {
     },
   },
   contact: {
-    tag: "Liên hệ",
-    title: "Hãy cùng nhau tạo ra kết quả",
-    description: "Thích gọi nhanh hay tóm tắt nội dung? Hãy chọn một cách thuận tiện nhất và chúng ta sẽ cùng đi vào chi tiết.",
-    tap: "Bấm để kết nối",
-    messageTag: "Tin nhắn",
-    messageTitle: "Chia sẻ ý tưởng của bạn",
-    messageDesc: "Trả lời trong vòng 24h ngày hành chính.",
-    formName: "Họ và tên",
-    formEmail: "Email",
-    formMessage: "Tin nhắn",
-    nameReq: "Tên không được bỏ trống",
-    emailReq: "Email không được bỏ trống",
-    emailInvalid: "Địa chỉ email không hợp lệ",
-    messageReq: "Tin nhắn không được bỏ trống",
-    sending: "Đang gửi...",
-    sendBtn: "Gửi tin nhắn",
-    success: "Gửi tin nhắn thành công!"
+    title: "Liên hệ",
   },
   header: {
     navLabel: "Điều hướng chính",
@@ -202,5 +157,15 @@ export const vi: typeof en = {
   hero: {
     lead: "AI Engineer tại Hà Nội. Tôi xây dựng AI agent làm việc trên dữ liệu doanh nghiệp, RAG, Text-to-SQL và tìm kiếm văn bản pháp luật, từ bản thử nghiệm tới production.",
     portraitAlt: "Chân dung Vũ Minh Anh",
+  },
+  skills: {
+    title: "Kỹ năng",
+    groups: {
+      ai: "AI và LLM",
+      programming: "Lập trình",
+      data: "Dữ liệu và cloud",
+      models: "Mô hình và công cụ",
+      process: "Quy trình",
+    },
   }
 };

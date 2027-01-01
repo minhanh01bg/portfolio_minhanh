@@ -3,6 +3,8 @@ import "./fonts.css";
 import "./globals.css";
 import Starfield from "@/components/Starfield";
 import { LanguageProvider } from "@/contexts/LanguageContext";
+import { profile } from "@/lib/content";
+import { vi } from "@/locales/vi";
 
 /** Subset dùng ở màn đầu, tải trước để chữ tiếng Việt không nhảy font. */
 const preloadFonts = [
@@ -14,22 +16,14 @@ const preloadFonts = [
   "BeVietnamPro-500-vietnamese",
 ];
 
+const title = `${profile.name}, AI Engineer`;
+const description = vi.hero.lead;
+
 export const metadata: Metadata = {
-  title: "Minh Anh | AI Engineer Portfolio",
-  description:
-    "AI Engineer building LLM apps, automations, and data products.",
-  openGraph: {
-    title: "Minh Anh | AI Engineer Portfolio",
-    description:
-      "AI Engineer building LLM apps, automations, and data products.",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Minh Anh | AI Engineer Portfolio",
-    description:
-      "AI Engineer building LLM apps, automations, and data products.",
-  },
+  title,
+  description,
+  openGraph: { title, description, type: "website", locale: "vi_VN", alternateLocale: "en_US" },
+  twitter: { card: "summary", title, description },
 };
 
 export default function RootLayout({
@@ -38,7 +32,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="vi" className="dark">
       <body className="antialiased">
         {preloadFonts.map((name) => (
           <link

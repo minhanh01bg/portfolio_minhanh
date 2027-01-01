@@ -563,6 +563,57 @@ details .p:first-of-type {
   padding-top: 56px;
 }
 
+dl div {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  padding-block: 15px;
+}
+
+dt {
+  font-weight: 600;
+  color: var(--air);
+}
+
+dd {
+  max-width: 44em;
+}
+
+.end {
+  position: relative;
+  overflow: hidden;
+  margin-top: 130px;
+  padding: 20px 0 0;
+  height: 640px;
+}
+
+.end .w {
+  position: relative;
+}
+
+.end h2 {
+  padding-bottom: 22px;
+}
+
+.mail {
+  font: 600 clamp(20px,3.9vw,50px)/1.3 "Archivo",sans-serif;
+  font-stretch: 118%;
+  letter-spacing: -.025em;
+}
+
+.end .earth {
+  bottom: -32%;
+  transform: translate(-50%) scaleX(-1);
+}
+
+footer {
+  position: absolute;
+  bottom: 20px;
+  left: 0;
+  right: 0;
+  font-size: 14px;
+  color: #dfe8fa;
+}
+
 @media(max-width:960px) {
   header .w {
     flex-wrap: wrap;
@@ -665,6 +716,20 @@ details .p:first-of-type {
 
   .moons .p:nth-child(even) {
     padding-top: 34px;
+  }
+
+  dl div {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .end {
+    height: 620px;
+  }
+
+  .end .earth {
+    width: 1200px;
+    bottom: -14%;
   }
 }
 

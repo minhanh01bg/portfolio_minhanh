@@ -116,38 +116,9 @@ export const en = {
     },
   },
   education: {
-    tag: "Education",
-    title: "Grounded in computer science fundamentals",
-    description: "Strong algorithmic thinking plus practical experience make it easy for me to collaborate with research, data, and product teams alike.",
-    focusLabel: "Focus",
-    items: [
-      {
-        degree: "B.Eng Information Technology",
-        institution: "PTIT",
-        period: "2019 — 2024",
-        focus: "Specialized in AI systems, distributed computing, and data platforms."
-      }
-    ],
-    certTag: "Certification",
-    viewPdf: "View PDF ↗",
-    digitalCredentials: "Digital Credentials",
-    certificates: [
-      {
-        title: "Algorithm & Data Structure",
-        issuer: "Samsung",
-        description: "Advanced graph theory, optimization, and large-scale problem solving. (2020 — 2021)"
-      },
-      {
-        title: "Ubuntu with WSL",
-        issuer: "Canonical",
-        description: "Official Ubuntu certification covering WSL setup, Linux tooling, and cross-platform developer environments."
-      },
-      {
-        title: "JavaScript Advanced",
-        issuer: "F8",
-        description: "Advanced JavaScript certification covering asynchronous programming, ES6+, DOM manipulation, and performance optimization."
-      }
-    ]
+    title: "Education and certificates",
+    ptit: "Posts and Telecommunications Institute of Technology. Information Technology, majoring in Software Engineering, GPA 3.08",
+    algorithms: "Applications of Algorithm, PTIT and Samsung Electronics Vietnam",
   },
   projects: {
     title: "Personal and freelance projects",
@@ -168,23 +139,7 @@ export const en = {
     },
   },
   contact: {
-    tag: "Contact",
-    title: "Let’s build something together",
-    description: "Prefer a quick call, async brief, or dropping me a note? Pick the channel that fits and we can dive into roadmaps, scoping, or demos.",
-    tap: "Tap to connect",
-    messageTag: "Message",
-    messageTitle: "Tell me about your idea",
-    messageDesc: "Response within 24h weekdays.",
-    formName: "Name",
-    formEmail: "Email",
-    formMessage: "Message",
-    nameReq: "Name is required",
-    emailReq: "Email is required",
-    emailInvalid: "Invalid email address",
-    messageReq: "Message is required",
-    sending: "Sending...",
-    sendBtn: "Send message",
-    success: "Message sent successfully!"
+    title: "Contact",
   },
   header: {
     navLabel: "Main navigation",
@@ -200,5 +155,15 @@ export const en = {
   hero: {
     lead: "AI Engineer in Hanoi. I build AI agents that work on enterprise data, RAG, Text-to-SQL and legal document search, from prototype to production.",
     portraitAlt: "Portrait of Vũ Minh Anh",
+  },
+  skills: {
+    title: "Skills",
+    groups: {
+      ai: "AI and LLM",
+      programming: "Programming",
+      data: "Data and cloud",
+      models: "Models and tools",
+      process: "Process",
+    },
   }
 };
