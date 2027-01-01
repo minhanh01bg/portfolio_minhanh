@@ -40,6 +40,7 @@ export default function Hero() {
       <div className="w">
         <div>
           <h1>{profile.name}</h1>
+          <p className="role">{dict.hero.role}</p>
           <p className="lead">{dict.hero.lead}</p>
           <div className="links">
             <a href={`mailto:${profile.email}`}>Email</a>

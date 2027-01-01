@@ -153,7 +153,8 @@ export const en = {
     },
   },
   hero: {
-    lead: "AI Engineer in Hanoi. I build AI agents that work on enterprise data, RAG, Text-to-SQL and legal document search, from prototype to production.",
+    role: "AI Engineer, Hanoi",
+    lead: "I build AI agents that do real work: looking up data, writing reports and handling tasks right inside a company's own systems. I'm currently working on legal document search at CMC AIX.",
     portraitAlt: "Portrait of Vũ Minh Anh",
   },
   skills: {

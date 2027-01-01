@@ -155,7 +155,8 @@ export const vi: typeof en = {
     },
   },
   hero: {
-    lead: "AI Engineer tại Hà Nội. Tôi xây dựng AI agent làm việc trên dữ liệu doanh nghiệp, RAG, Text-to-SQL và tìm kiếm văn bản pháp luật, từ bản thử nghiệm tới production.",
+    role: "AI Engineer, Hà Nội",
+    lead: "Tôi xây dựng AI agent biết làm việc thật: tra số liệu, lập báo cáo, xử lý nghiệp vụ ngay trên hệ thống của doanh nghiệp. Hiện tôi làm tìm kiếm văn bản pháp luật tại CMC AIX.",
     portraitAlt: "Chân dung Vũ Minh Anh",
   },
   skills: {

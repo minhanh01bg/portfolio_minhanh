@@ -192,11 +192,19 @@ h1 {
   font-weight: 600;
 }
 
+.role {
+  font-size: clamp(18px,1.7vw,23px);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 20px;
+  color: #ffc785;
+}
+
 .lead {
   font-size: clamp(17px,1.5vw,20px);
   line-height: 1.65;
   max-width: 33em;
-  margin-top: 24px;
+  margin-top: 12px;
   color: #d6deee;
 }
 
