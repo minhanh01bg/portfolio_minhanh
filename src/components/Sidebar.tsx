@@ -6,7 +6,6 @@ import { useId } from "react"
 import { useRef, useState } from "react"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import ThemeToggle from "@/components/ThemeToggle"
 import LanguageToggle from "@/components/LanguageToggle"
 import { useLanguage } from "@/contexts/LanguageContext"
 
@@ -54,7 +53,6 @@ export default function Sidebar({ activeSection, onSelect }: SidebarProps) {
           <p className="text-sm text-[--foreground]/90 text-black/70 dark:text-white/70">{t("sidebar.role")}</p>
         </div>
         <div className="flex items-center gap-2 mt-1">
-          <ThemeToggle />
           <LanguageToggle />
         </div>
       </div>

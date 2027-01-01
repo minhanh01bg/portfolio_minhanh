@@ -2,34 +2,56 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f7f8fc;
-  --background-secondary: #eef1fb;
-  --foreground: #111827;
-  --accent-violet: #8b5cf6;
-  --accent-emerald: #34d399;
-  --surface-1: rgba(17, 24, 39, 0.04);
-  --surface-2: rgba(17, 24, 39, 0.08);
-}
-
-.dark {
-  --background: #05060d;
+  color-scheme: dark;
+  --background: #04060d;
   --background-secondary: #0f1122;
-  --foreground: #f4f4f4;
+  --foreground: #eef2fb;
   --surface-1: rgba(255, 255, 255, 0.04);
   --surface-2: rgba(255, 255, 255, 0.08);
+  --accent-violet: #8b5cf6;
+  --accent-emerald: #34d399;
+  --bg: #04060d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+}
+
+.sky,
+#stars {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sky {
+  z-index: -2;
+  background: url("/space/sky.webp") 50% 50% / cover;
+}
+
+#stars {
+  z-index: -1;
+}
+
+.sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: var(--dim, 0);
 }
 
 body {
-  background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
   min-height: 100vh;
 }
 
@@ -90,48 +112,6 @@ section[id] {
 @keyframes up-down { 0% { transform: translateY(-50px) } 100% { transform: translateY(0px) } }
 @keyframes down-up { 0% { transform: translateY(500px) } 100% { transform: translateY(0px) } }
 @keyframes left-right { 0% { transform: translateX(-105vh) } 100% { transform: translateY(0px) } }
-
-/* Scrollbar styling inspired by portfolio theme */
-::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: var(--surface-1); }
-::-webkit-scrollbar-thumb { background: var(--surface-2); border-radius: 8px; }
-
-/* Stronger dark scrollbar contrast */
-html.dark ::-webkit-scrollbar-track,
-html.dark ::-webkit-scrollbar-track-piece,
-html.dark ::-webkit-scrollbar-corner {
-  background: #0b1020;
-}
-html.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.28);
-  border-radius: 8px;
-  border: 1px solid rgba(11, 16, 32, 0.9);
-}
-html.dark ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
-
-/* Firefox */
-html { scrollbar-color: var(--surface-2) var(--surface-1); }
-html.dark,
-html.dark body {
-  scrollbar-color: rgba(255, 255, 255, 0.28) #0b1020;
-}
-
-/* Theme-aware fallback for hard-coded dark utility classes in light mode */
-html:not(.dark) .text-white { color: rgb(17 24 39) !important; }
-html:not(.dark) .text-white\/80 { color: rgb(17 24 39 / 0.8) !important; }
-html:not(.dark) .text-white\/75 { color: rgb(17 24 39 / 0.75) !important; }
-html:not(.dark) .text-white\/70 { color: rgb(17 24 39 / 0.7) !important; }
-html:not(.dark) .text-white\/65 { color: rgb(17 24 39 / 0.65) !important; }
-html:not(.dark) .text-white\/60 { color: rgb(17 24 39 / 0.6) !important; }
-html:not(.dark) .text-white\/50 { color: rgb(17 24 39 / 0.5) !important; }
-html:not(.dark) .text-white\/40 { color: rgb(17 24 39 / 0.4) !important; }
-
-html:not(.dark) .border-white\/10 { border-color: rgb(17 24 39 / 0.12) !important; }
-html:not(.dark) .border-white\/15 { border-color: rgb(17 24 39 / 0.16) !important; }
-html:not(.dark) .border-white\/20 { border-color: rgb(17 24 39 / 0.2) !important; }
-html:not(.dark) .border-white\/25 { border-color: rgb(17 24 39 / 0.25) !important; }
-html:not(.dark) .border-white\/30 { border-color: rgb(17 24 39 / 0.3) !important; }
-html:not(.dark) .border-white\/40 { border-color: rgb(17 24 39 / 0.4) !important; }
 
 /* Card glass effect */
 .glass {
