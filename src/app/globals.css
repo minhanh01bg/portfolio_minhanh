@@ -743,11 +743,12 @@ footer {
   }
 
   nav {
-    gap: 14px;
+    gap: 8px;
+    justify-content: space-between;
   }
 
   nav a {
-    font-size: 14px;
+    font-size: 13px;
   }
 
   .sys {
